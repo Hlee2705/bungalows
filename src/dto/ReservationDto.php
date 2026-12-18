@@ -23,6 +23,39 @@ final class ReservationDto
         public readonly ?int $remboursement,
         public readonly string $creeLe,
         public readonly ?string $annuleeLe
-    ) {
+    ) {}
+
+    public static function fromArray(array $data): self
+    {
+        return new self(
+            id: (int) $data['id'],
+            idBungalow: (int) $data['id_bungalow'],
+            nomClient: $data['nom_client'],
+            email: $data['email'],
+            arrivee: $data['arrivee'],
+            depart: $data['depart'],
+            adultes: (int) $data['adultes'],
+            enfants: (int) $data['enfants'],
+            statut: $data['statut'],
+            net: (int) $data['net'],
+            taxe: (int) $data['taxe'],
+            verse: (int) $data['verse'],
+            penalite: $data['penalite'] !== null
+                ? (int) $data['penalite']
+                : null,
+            remboursement: $data['remboursement'] !== null
+                ? (int) $data['remboursement']
+                : null,
+            creeLe: $data['cree_le'],
+            annuleeLe: $data['annulee_le']
+        );
+    }
+
+    public static function fromArrayList(array $dataList): array
+    {
+        return array_map(
+            fn(array $data) => self::fromArray($data),
+            $dataList
+        );
     }
 }
