@@ -1,0 +1,72 @@
+# =====================================
+# DEPENDANCES COMPOSER
+# =====================================
+/vendor/
+
+# =====================================
+# CONFIGURATION LOCALE
+# =====================================
+.env
+.env.local
+.env.*.local
+
+# =====================================
+# BASE DE DONNEES SQLITE
+# =====================================
+*.db
+*.sqlite
+*.sqlite3
+
+# On conserve les éventuels fichiers de configuration SQL
+!database/schema.sql
+!database/seed.sql
+
+# =====================================
+# FICHIERS TEMPORAIRES
+# =====================================
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+*.swo
+*~
+
+# =====================================
+# CACHE
+# =====================================
+/cache/
+/tmp/
+/temp/
+
+# =====================================
+# FICHIERS SYSTEME
+# =====================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================================
+# EDITEURS ET IDE
+# =====================================
+.idea/
+.vscode/
+*.iml
+
+# =====================================
+# FICHIERS PHP
+# =====================================
+.phpunit.cache/
+.phpunit.result.cache
+
+# =====================================
+# FICHIERS DE TEST ET COUVERTURE
+# =====================================
+/coverage/
+.phpunit/
+
+# =====================================
+# FICHIERS UPLOADES (si applicable)
+# =====================================
+/public/uploads/*
+!/public/uploads/.gitkeep
