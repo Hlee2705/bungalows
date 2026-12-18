@@ -22,6 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12/2026, 12:57 | 1 | adapter model par rapport au namespace | `42690f9` | | |
 | 3 | 18/12/2026, 13:00 | 1 | creer la methode validerDates() dans la classe ValidationDemande et tester la fonction | `1bb0334` | | |
 | 4 | 18/12/2026, 13:17 | 1 | creer la methode validerCapacite() dans la classe ValidationDemande qui permet de verifier la capaccite d'un bungalow et tester la fonction | `4c68a6f` | tester avec test_validation | |
+| 5 | 18/12/2026, 13:25 | 1 | creer la methode validerAdultes() et validerDuree() dans la classe ValidationDemande qui verifier la presence d'un adulte pour le sejour et l'autre qui verifie que les nuits ne depasse pas la limte 30 et tester les deux fonctions | `f1a2a25` | test avec test_validation.php | |
 
 ## Relectures croisées
 
