@@ -11,6 +11,11 @@ final class RemiseConfiguration
         14 => 15,
     ];
 
+    private const REMISES_FIDELITE = [
+        2 => 5,
+        5 => 8,
+    ];
+
     public static function getRemises(): array
     {
         return self::REMISES;
@@ -23,6 +28,19 @@ final class RemiseConfiguration
         foreach (self::REMISES as $seuil => $remise) {
             if ($nombreNuits >= $seuil) {
                 $pourcentage = $remise;
+            }
+        }
+
+        return $pourcentage;
+    }
+
+    public static function getPourcentageFidelite(int $nombreSejours): int
+    {
+        $pourcentage = 0;
+
+        foreach (self::REMISES_FIDELITE as $seuil => $taux) {
+            if ($nombreSejours >= $seuil) {
+                $pourcentage = $taux;
             }
         }
 
