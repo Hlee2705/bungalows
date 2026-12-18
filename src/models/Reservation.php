@@ -32,4 +32,19 @@ class Reservation extends Model
             ? ReservationDto::fromArray($data)
             : null;
     }
+
+    public static function findAllApresArrivee(string $arrivee): array
+    {
+        $sql = "
+        SELECT *
+        FROM reservation
+        WHERE depart > ?
+        AND statut = 'CONFIRMEE'
+    ";
+
+        $requete = self::db()->prepare($sql);
+        $requete->execute([$arrivee]);
+
+        return ReservationDto::fromArrayList($requete->fetchAll());
+    }
 }
