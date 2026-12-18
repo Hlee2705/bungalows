@@ -22,8 +22,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | 18/12 11:45| ChatGPT, modele Gratuit | Comment avoir la liste des elements identiques entre deux tables en PHP | modifiee | j'ai pris le nom de la fonction dans son exemple pour creer ma propre fonction | pas encore verifie | b18c77b |
 | 2 | 18/12 12:25| ChatGPT, modele Gratuit | Tu peux me donner une classe Model qui utilise Base pour mes futures models | gardee | creation de la classe abstraite Model | relecture | 48c0fec |
 | 3 | 18/12 12:50 | ChatGPT, modele Gratuit | Tu peux me donner deux fonctions pour mapper les donnees dans ma classe DTO | gardee | - | relecture | dd71284 |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
+| 4 | 18/12 16:35 | ChatGPT, modele Gratuit | Tu peux utiliser un tableau associatif pour stocker les parametres de remise fidelite, et me donne une fonction assez simple pour obtenir la remise selon le nombre de sejour | gardee | ajouter la fonction et la constante dans RemiseConfiguration | relecture | 5a457ac |
+| 5 | 18/12 16:44 | chatGPT, modele Gratuit | Comment faire des lowercases et des trim dans une requete SQLite | gardee | ajouter la fonction dans le modele Reservation | relecture | d93b125 |
+| 6 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
