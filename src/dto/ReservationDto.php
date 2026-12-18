@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Bungalows;
+namespace Bungalows\dto;
 
 final class ReservationDto
 {
