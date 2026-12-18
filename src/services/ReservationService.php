@@ -157,7 +157,10 @@ class ReservationService extends Model
         return [
             'erreurs' => [],
             'lignes' => [],
-            'detail' => $devis['detail'],
+            'detail' => array_map(
+                fn($ligne) => [$ligne['date'], $ligne['prix']],
+                $devis['detail']
+            ),
             'nuits' => $devis['nuits'],
             'sous_total' => $devis['sous_total'],
             'reservable' => true

@@ -30,6 +30,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 10 | 18/12/2026, 16:09 | creation de la classe Tarification avec les 3 methodes : pourcentageSaison, prixNuit et dureeMinimale | `a170067` | | |
 | 11 | 18/12/2026, 16:17 | integrer le controle le controle minimale dans validerDemande de ReservationService | `1315c0e` | | |
 | 12 | 18/12/2026, 16:35 | ajouter une methode qui calcule le prix Nuits dans Tarification | `bf47c34` | | |
+| 13 | 18/12/2026, 16:40 | recuperer le prix de base en plus de la capacite du bungalow | `331afdf` | | |
 
 ## Relectures croisées
 
@@ -45,6 +46,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` | niveau-1 | 421fff1dfcdfc273c22c4e3018086d6ac303e8fb |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
