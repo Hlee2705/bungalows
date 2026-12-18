@@ -19,8 +19,10 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 11h50 | 1 | creation d'une fonction pour avoir la liste des dates qui se chevauchent | b18c77b | - | - |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 2 | 18/12 12:49| 1 | creation d'une classe DTO pour Reservation | 11b71c1 | - | - |
+| 3 | 18/12 12:53 | 1 | creation de deux fonctions, mapping pour une ligne sql et un autre mapping pour un tableau de lignes | dd71284 | - | - |
+| 4 | 18/12 13:00 | 1 | creation des fonctions FindAll et FindById dans le model Reservation qui utilise les fonctions de mapping des dto pour avoir une structure plus propre | 6a2328d | - | - |
+| 5 | | | | | | |
 
 ## Relectures croisées
 

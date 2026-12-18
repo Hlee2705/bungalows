@@ -20,8 +20,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 18/12 11:45| ChatGPT, modele Gratuit | Comment avoir la liste des elements identiques entre deux tables en PHP | modifiee | j'ai pris le nom de la fonction dans son exemple pour creer ma propre fonction | pas encore verifie | b18c77b |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 2 | 18/12 12:25| ChatGPT, modele Gratuit | Tu peux me donner une classe Model qui utilise Base pour mes futures models | gardee | creation de la classe abstraite Model | relecture | 48c0fec |
+| 3 | 18/12 12:50 | ChatGPT, modele Gratuit | Tu peux me donner deux fonctions pour mapper les donnees dans ma classe DTO | gardee | - | relecture | dd71284 |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
