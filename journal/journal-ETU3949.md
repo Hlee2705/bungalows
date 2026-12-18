@@ -26,7 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12/2026, 14:12 | 1 | creer la methode de service validerDemande dans la classe ReservationService | `14390ac` | | |
 | 7 | 18/12/2026, 14:57 | 1 | modifier reservation.php pour qu'elle detecte les fermetures | `ded2f8c` | | |
 | 8 | 18/12/2026, 15:00 | 1 | appeler dateDisponible dans la methode validerDemande | `ab3f366` | | |
-| 9 | 
+| 9 | | 18/12/2026, 15:25 | 1 | ajouter la route POST /devis dans index.php et tester | `17abcd3` | | |
 
 ## Relectures croisées
 

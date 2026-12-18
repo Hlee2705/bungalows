@@ -1,13 +1,13 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RANDRIANASOLO Andrianirina Nomena Valisoa et RAHARISON Andrianina Omentsoa Yoann
+**Groupe / classe :** A / S5
 
 ## Répartition du travail
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
+| 1 | ETU3949 | ETU4136 |
 | 2 | | |
 | 3 | | |
 

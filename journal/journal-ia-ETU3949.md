@@ -19,9 +19,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 18/12/2026 14:12 | ChatGPT | Créer la méthode `validerDemande()` dans le service. | Gardée et adaptée | J'ai intégré les validations des dates, de la capacité, du nombre d'adultes et de la durée. | Relecture du code et tests des validations précédentes. | `14390ac` |
+| 2 | 18/12/2026 14:57 | ChatGPT | Vérifier les conflits entre réservations et fermetures. | Modifiée | J'ai adapté la requête SQL pour prendre en compte les réservations confirmées et les périodes de fermeture. | Vérification des conditions de chevauchement dans la requête. | `ded2f8c` |
+| 3 | 18/12/2026 15:00 | ChatGPT | Intégrer la vérification de disponibilité dans le service. | Gardée | J'ai ajouté l'appel à `dateDisponible()` dans `validerDemande()`. | Relecture de l'intégration. | `ab3f366` |
+| 4 | 18/12/2026 15:25 | ChatGPT | Ajouter la route `POST /devis`. | Gardée et adaptée | J'ai relié le formulaire au service pour afficher les erreurs ou confirmer que la demande est acceptable. | Vérification de la route et test du formulaire à effectuer. | `17abcd3` |
 
 ## Bilan personnel (trois à cinq lignes)
 
