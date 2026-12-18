@@ -18,22 +18,23 @@ class ReservationService extends Model
     }
 
     /**
-     * Vérifie les règles R1, R3 et R4 d'une demande de séjour.
+     * Vérifie les règles R1, R2, R3 et R4 d'une demande.
      */
     public function validerDemande(
         array $demande,
-        string $dateDuJour
+        string $dateDuJour,
+        ?int $idReservationIgnorer = null
     ): array {
         $erreurs = [];
 
-        // 1. Vérifier les dates (R1)
+        // 1. Vérifier les dates (R1).
         $erreursDates = $this->validation->validerDates(
             $demande['arrivee'],
             $demande['depart'],
             $dateDuJour
         );
 
-        // Si les dates ne sont pas valides, on arrête ici.
+        // Si les dates sont invalides, on arrête les vérifications.
         if (!empty($erreursDates)) {
             return [
                 'erreurs' => $erreursDates,
@@ -87,14 +88,34 @@ class ReservationService extends Model
             )
         );
 
+        // Si une règle R1, R3 ou R4 échoue,
+        // inutile de vérifier la disponibilité.
+        if (!empty($erreurs)) {
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ];
+        }
+
+        // 6. Vérifier la disponibilité (R2).
+        $disponible = self::dateDisponible(
+            $demande['id_bungalow'],
+            $demande['arrivee'],
+            $demande['depart'],
+            $idReservationIgnorer
+        );
+
+        if (!$disponible) {
+            $erreurs[] = "Le bungalow n'est pas disponible pendant cette période.";
+        }
+
         return [
             'erreurs' => $erreurs,
             'lignes' => [],
             'detail' => [],
-
-            // R2 n'est pas encore intégrée.
-            // On ne peut donc pas confirmer la disponibilité.
-            'reservable' => false
+            'reservable' => empty($erreurs)
         ];
     }
 
@@ -107,7 +128,6 @@ class ReservationService extends Model
         string $depart,
         ?int $idReservationIgnorer = null
     ): bool {
-
         $nombreConflits = Reservation::compterConflits(
             $idBungalow,
             $arrivee,
