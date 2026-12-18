@@ -6,9 +6,6 @@
     "flightphp/core": "^3.0"
   },
   "autoload": {
-    "psr-4": {
-      "Bungalows\\": "src/",
-      "Bungalows\\Models\\": "app/models/"
-    }
+    "psr-4": { "Bungalows\\": "src/" }
   }
 }
