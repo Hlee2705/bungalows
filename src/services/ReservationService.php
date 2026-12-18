@@ -4,21 +4,25 @@ declare(strict_types=1);
 
 namespace Bungalows\Services;
 
+use Bungalows\Dates;
 use Bungalows\Models\Model;
 use Bungalows\Models\ValidationDemande;
 use Bungalows\Models\Reservation;
+use Bungalows\Models\Tarification;
 
 class ReservationService extends Model
 {
     private ValidationDemande $validation;
+    private Tarification $tarification;
 
     public function __construct()
     {
         $this->validation = new ValidationDemande();
+        $this->tarification = new Tarification();
     }
 
     /**
-     * Vérifie les règles R1, R2, R3 et R4 d'une demande.
+     * Vérifie les règles R1 à R4 et R7 d'une demande.
      */
     public function validerDemande(
         array $demande,
@@ -34,7 +38,6 @@ class ReservationService extends Model
             $dateDuJour
         );
 
-        // Si les dates sont invalides, on arrête les vérifications.
         if (!empty($erreursDates)) {
             return [
                 'erreurs' => $erreursDates,
@@ -88,8 +91,7 @@ class ReservationService extends Model
             )
         );
 
-        // Si une règle R1, R3 ou R4 échoue,
-        // inutile de vérifier la disponibilité.
+        // Arrêter si une validation précédente échoue.
         if (!empty($erreurs)) {
             return [
                 'erreurs' => $erreurs,
@@ -99,7 +101,32 @@ class ReservationService extends Model
             ];
         }
 
-        // 6. Vérifier la disponibilité (R2).
+        // 6. Vérifier la durée minimale du séjour (R7).
+        $nombreNuits = Dates::ecartJours(
+            $demande['arrivee'],
+            $demande['depart']
+        );
+
+        $dureeMinimale = $this->tarification->dureeMinimale(
+            $demande['arrivee'],
+            $demande['depart']
+        );
+
+        if ($nombreNuits < $dureeMinimale) {
+            $erreurs[] = "La durée minimale pour ce séjour est de {$dureeMinimale} nuits.";
+        }
+
+        // Arrêter si la durée minimale n'est pas respectée.
+        if (!empty($erreurs)) {
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ];
+        }
+
+        // 7. Vérifier la disponibilité (R2).
         $disponible = self::dateDisponible(
             $demande['id_bungalow'],
             $demande['arrivee'],
