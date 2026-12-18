@@ -27,9 +27,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 7 | 18/12 13:40 | 1 | Creer une fonction pour verifier si une periode chevauche une reservation | 2c7bf68 | - | - |
 | 8 | 18/12 14:35 | 1 | Creer une fonction pour compter les conflits dans Model et remplacer le contenu de la fonction dateDisponible de ReservationService | 9fcadba | - | - |
 | 9 | 18/12 14:45 | 1 | Ajuster les fonctions compterConflits et dateDisponible pour supporter une modification | 56d440f | - | - |
-| 10 | | | | | | |
-| 11 | | | | | | |
-
+| 10 | 18/12 16:04 | 2 | Creer une classe unique pour stocker la configuration des remises sous forme de constante avec ses fonctions | d5f3e25 | - | - |
+| 11 | 18/12 16:08 | 2 | Renomer le fichier RemiseConfig en RemiseConfiguration | 8cef0aa | - | - |
+| 12 | 18/12 16:17 | 2 | Creer un model Bungalow et ajouter une fonction pour avoir le prix base | fd24391 | - | - |
+| 13 | 18/12 16:27 | 2 | Appeler la fonction pour avoir la remise et la fonction pour avoir le prix de base dans ValiderDemande() et retourner les valeurs et les libelles | ae7c911 | - | - |
+| 14 | 18/12 16:35 | 2 | Ajouter de nouvelles constantes dans RemiseConfiguration et ajouter une fonction pour avoir une remise selon le nombre de sejour | 5a457ac | - | - |
+| 15 | 18/12 16:44 | 2 | Creer une fonction pour compter le nombre de sejour termine par un client | d93b125 | - | - |
+| 16 | | | | | | |
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.

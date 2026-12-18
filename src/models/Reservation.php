@@ -109,4 +109,21 @@ class Reservation extends Model
 
         return (int) $requete->fetchColumn();
     }
+
+    public static function compterSejoursTermines(
+        string $email,
+        string $dateDuJour
+    ): int {
+        $requete = self::db()->prepare(
+            "SELECT COUNT(*)
+             FROM reservation
+             WHERE LOWER(TRIM(email)) = LOWER(TRIM(?))
+             AND statut = 'CONFIRMEE'
+             AND depart <= ?"
+        );
+
+        $requete->execute([$email, $dateDuJour]);
+
+        return (int) $requete->fetchColumn();
+    }
 }
