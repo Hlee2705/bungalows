@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Services\ReservationService;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -56,5 +57,35 @@ Flight::route('GET /', fn () => page());
 //   POST /devis          calcule et affiche le devis, ou les refus
 //   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
+
+Flight::route('POST /devis', function () {
+
+    // Récupérer les informations du formulaire.
+    $saisie = demande();
+
+    // Récupérer la date du jour (simulation).
+    $jour = jourDuFormulaire();
+
+    // Créer le service de réservation.
+    $service = new ReservationService();
+
+    // Vérifier la demande.
+    $resultat = $service->validerDemande($saisie, $jour);
+
+    // Si aucune règle n'a été enfreinte, afficher un message.
+    if (empty($resultat['erreurs'])) {
+        $resultat['lignes'][] = [
+            'Résultat',
+            'Demande acceptable'
+        ];
+    }
+
+    // Réafficher la page avec les résultats.
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'resultat' => $resultat
+    ]);
+});
 
 Flight::start();
