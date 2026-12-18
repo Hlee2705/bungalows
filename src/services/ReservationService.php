@@ -6,6 +6,7 @@ namespace Bungalows;
 
 use Bungalows\Models\Model;
 use Bungalows\Models\ValidationDemande;
+use Bungalows\Models\Reservation;
 
 class ReservationService extends Model
 {
@@ -95,5 +96,25 @@ class ReservationService extends Model
             // On ne peut donc pas confirmer la disponibilité.
             'reservable' => false
         ];
+    }
+
+    /**
+     * Vérifie la disponibilité d'un bungalow.
+     */
+    public static function dateDisponible(
+        int $idBungalow,
+        string $arrivee,
+        string $depart,
+        ?int $idReservationIgnorer = null
+    ): bool {
+
+        $nombreConflits = Reservation::compterConflits(
+            $idBungalow,
+            $arrivee,
+            $depart,
+            $idReservationIgnorer
+        );
+
+        return $nombreConflits === 0;
     }
 }
