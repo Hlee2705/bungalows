@@ -20,7 +20,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12/2026, 11:27 | 1 | creer les journaux prerequis | `0e26efe` | | 
 | 2 | 18/12/2026, 12:57 | 1 | adapter model par rapport au namespace | `42690f9` | | |
-| 3 | 18/12/2026, 13:00 | 1 | creer la methode validerDates() dans la classe ValidationDemande et tester la foncrion | `1bb0334` | | |
+| 3 | 18/12/2026, 13:00 | 1 | creer la methode validerDates() dans la classe ValidationDemande et tester la fonction | `1bb0334` | | |
+| 4 | 18/12/2026, 13:17 | 1 | creer la methode validerCapacite() dans la classe ValidationDemande qui permet de verifier la capaccite d'un bungalow et tester la fonction | `4c68a6f` | tester avec test_validation | |
 
 ## Relectures croisées
 

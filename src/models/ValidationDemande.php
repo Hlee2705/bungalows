@@ -69,4 +69,40 @@ class ValidationDemande extends Model
 
         return $erreurs;
     }
+
+    // verifier qu'il y a un adulte pendant le sejour
+     public function validerAdultes(int $adultes): array
+    {
+        $erreurs = [];
+
+        if ($adultes < 1) {
+            $erreurs[] = "La réservation doit comprendre au moins un adulte.";
+        }
+
+        return $erreurs;
+    }
+
+    // verifier que la durée du sejour ne depasse pas 30 nuits
+    public function validerDuree(
+        string $arrivee,
+        string $depart
+    ): array {
+        $erreurs = [];
+
+        $dateArrivee = Dates::lire($arrivee);
+        $dateDepart = Dates::lire($depart);
+
+        // Les dates invalides et leur ordre sont déjà contrôlés par R1.
+        if ($dateArrivee === null || $dateDepart === null || $depart <= $arrivee) {
+            return $erreurs;
+        }
+
+        $nombreNuits = Dates::ecartJours($arrivee, $depart);
+
+        if ($nombreNuits > 30) {
+            $erreurs[] = "La durée du séjour ne peut pas dépasser 30 nuits.";
+        }
+
+        return $erreurs;
+    }
 }
