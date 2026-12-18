@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Bungalows;
+namespace Bungalows\Models;
 
+use Bungalows\Base;
 use PDO;
 
 abstract class Model
