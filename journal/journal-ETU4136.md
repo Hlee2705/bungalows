@@ -22,7 +22,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12 12:49| 1 | creation d'une classe DTO pour Reservation | 11b71c1 | - | - |
 | 3 | 18/12 12:53 | 1 | creation de deux fonctions, mapping pour une ligne sql et un autre mapping pour un tableau de lignes | dd71284 | - | - |
 | 4 | 18/12 13:00 | 1 | creation des fonctions FindAll et FindById dans le model Reservation qui utilise les fonctions de mapping des dto pour avoir une structure plus propre | 6a2328d | - | - |
-| 5 | | | | | | |
+| 5 | 18/12 13:23 | 1 | Regler les problemes de namespaces et les absences d'imports Reservation | 6caf8bd | - | - |
+| 6 | 18/12 13:34 | 1 | Creer une fonction pour avoir la liste des reservations dont la date de depart sont superieurs a la date d'arrivee | 8a9986b | - | - |
+| 7 | 18/12 13:40 | 1 | Creer une fonction pour verifier si une periode chevauche une reservation | 2c7bf68 | - | - |
+| 8 | 18/12 14:35 | 1 | Creer une fonction pour compter les conflits dans Model et remplacer le contenu de la fonction dateDisponible de ReservationService | 9fcadba | - | - |
+| 9 | | | | | | |
 
 ## Relectures croisées
 
