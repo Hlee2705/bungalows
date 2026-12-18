@@ -36,8 +36,20 @@ final class ReservationService
     //     return true;
     // }
 
-    public static function dateDisponible(string $arrivee, string $depart): bool
-    {
-        return Reservation::compterConflits($arrivee, $depart) === 0;
+    public static function dateDisponible(
+        int $idBungalow,
+        string $arrivee,
+        string $depart,
+        ?int $idReservationIgnorer = null
+    ): bool {
+
+        $nombreConflits = Reservation::compterConflits(
+            $idBungalow,
+            $arrivee,
+            $depart,
+            $idReservationIgnorer
+        );
+
+        return $nombreConflits === 0;
     }
 }

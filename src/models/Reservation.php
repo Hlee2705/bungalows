@@ -49,18 +49,30 @@ class Reservation extends Model
     }
 
     public static function compterConflits(
+        int $idBungalow,
         string $arrivee,
         string $depart,
+        ?int $idReservationIgnorer = null
     ): int {
         $sql = "
             SELECT COUNT(*)
             FROM reservation
-            WHERE statut = 'CONFIRMEE'
+            WHERE id_bungalow = ?
+              AND statut = 'CONFIRMEE'
               AND arrivee < ?
               AND depart > ?
         ";
 
-        $parametres = [ $depart, $arrivee ];
+        $parametres = [
+            $idBungalow,
+            $depart,
+            $arrivee
+        ];
+
+        if ($idReservationIgnorer !== null) {
+            $sql .= " AND id <> ?";
+            $parametres[] = $idReservationIgnorer;
+        }
 
         $requete = self::db()->prepare($sql);
         $requete->execute($parametres);
