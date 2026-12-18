@@ -26,7 +26,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 13:34 | 1 | Creer une fonction pour avoir la liste des reservations dont la date de depart sont superieurs a la date d'arrivee | 8a9986b | - | - |
 | 7 | 18/12 13:40 | 1 | Creer une fonction pour verifier si une periode chevauche une reservation | 2c7bf68 | - | - |
 | 8 | 18/12 14:35 | 1 | Creer une fonction pour compter les conflits dans Model et remplacer le contenu de la fonction dateDisponible de ReservationService | 9fcadba | - | - |
-| 9 | | | | | | |
+| 9 | 18/12 14:45 | 1 | Ajuster les fonctions compterConflits et dateDisponible pour supporter une modification | 56d440f | - | - |
+| 10 | | | | | | |
+| 11 | | | | | | |
 
 ## Relectures croisées
 
