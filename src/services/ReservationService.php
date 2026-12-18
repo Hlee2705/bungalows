@@ -23,16 +23,21 @@ final class ReservationService
         ));
     }
 
+    // public static function dateDisponible(string $arrivee, string $depart): bool
+    // {
+    //     $reservations = Reservation::findAllApresArrivee($arrivee);
+
+    //     foreach ($reservations as $reservation) {
+    //         if (self::chevauche($reservation, $arrivee, $depart)) {
+    //             return false;
+    //         }
+    //     }
+
+    //     return true;
+    // }
+
     public static function dateDisponible(string $arrivee, string $depart): bool
     {
-        $reservations = Reservation::findAllApresArrivee($arrivee);
-
-        foreach ($reservations as $reservation) {
-            if (self::chevauche($reservation, $arrivee, $depart)) {
-                return false;
-            }
-        }
-
-        return true;
+        return Reservation::compterConflits($arrivee, $depart) === 0;
     }
 }

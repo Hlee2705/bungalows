@@ -47,4 +47,24 @@ class Reservation extends Model
 
         return ReservationDto::fromArrayList($requete->fetchAll());
     }
+
+    public static function compterConflits(
+        string $arrivee,
+        string $depart,
+    ): int {
+        $sql = "
+            SELECT COUNT(*)
+            FROM reservation
+            WHERE statut = 'CONFIRMEE'
+              AND arrivee < ?
+              AND depart > ?
+        ";
+
+        $parametres = [ $depart, $arrivee ];
+
+        $requete = self::db()->prepare($sql);
+        $requete->execute($parametres);
+
+        return (int) $requete->fetchColumn();
+    }
 }
