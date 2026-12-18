@@ -19,7 +19,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
+| 1 | 18/12 11:45| ChatGPT, modele Gratuit | Comment avoir la liste des elements identiques entre deux tables en PHP | modifiee | j'ai pris le nom de la fonction dans son exemple pour creer ma propre fonction | pas encore verifie | b18c77b |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
