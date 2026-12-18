@@ -7,6 +7,9 @@ namespace Bungalows\Services;
 use Bungalows\Models\Model;
 use Bungalows\Models\ValidationDemande;
 use Bungalows\Models\Reservation;
+use Bungalows\Models\Bungalow;
+use Bungalows\Config\RemiseConfiguration;
+use Bungalows\Dates;
 
 class ReservationService extends Model
 {
@@ -111,11 +114,48 @@ class ReservationService extends Model
             $erreurs[] = "Le bungalow n'est pas disponible pendant cette période.";
         }
 
+        if (!$disponible) {
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ];
+        }
+
+        $nombreNuits = Dates::ecartJours($demande['depart'], $demande['arrivee']);
+        $prixBase = Bungalow::getPrixBase((int) $demande['id_bungalow']);
+
+        if ($prixBase === null) {
+            $erreurs[] = "Le bungalow sélectionné n'existe pas.";
+
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ];
+        }
+
+        $totalBrut = $nombreNuits * $prixBase;
+
+        $pourcentage = RemiseConfiguration::getPourcentage($nombreNuits);
+
+        $montantRemise = (int) round($totalBrut * $pourcentage / 100);
+
+        $totalNet = $totalBrut - $montantRemise;
+
         return [
             'erreurs' => $erreurs,
-            'lignes' => [],
+            'lignes' => [
+                ['Nombre de nuits', $nombreNuits . ' nuits'],
+                ['Prix par nuit', $prixBase],
+                ['Total avant remise', $totalBrut],
+                ['Remise (' . $pourcentage . ' %)', -$montantRemise],
+                ['Total après remise', $totalNet]
+            ],
             'detail' => [],
-            'reservable' => empty($erreurs)
+            'reservable' => true
         ];
     }
 
