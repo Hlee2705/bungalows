@@ -44,4 +44,10 @@ final class Dates
         }
         return $liste;
     }
+
+    public static function intersection_nuits(string $arrivee1, string $depart1,
+            string $arrivee2, string $depart2): array
+    {
+        return array_intersect(Dates::nuits($arrivee1, $depart1), Dates::nuits($arrivee2, $depart2));
+    }
 }
