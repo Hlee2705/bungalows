@@ -73,4 +73,34 @@ class Tarification
 
         return $dureeMinimale;
     }
+
+    
+    // Calcule le prix de chaque nuit et le sous-total du séjour.
+    public function calculerPrixNuits(
+        int $prixBase,
+        string $arrivee,
+        string $depart
+    ): array {
+        $nuits = Dates::nuits($arrivee, $depart);
+
+        $detail = [];
+        $sousTotal = 0;
+
+        foreach ($nuits as $nuit) {
+            $prix = $this->prixNuit($prixBase, $nuit);
+
+            $detail[] = [
+                'date' => $nuit,
+                'prix' => $prix
+            ];
+
+            $sousTotal += $prix;
+        }
+
+        return [
+            'nuits' => count($nuits),
+            'detail' => $detail,
+            'sous_total' => $sousTotal
+        ];
+    }
 }
