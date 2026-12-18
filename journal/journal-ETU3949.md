@@ -29,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 9 | 18/12/2026, 15:25 | 1 | ajouter la route POST /devis dans index.php et tester | `17abcd3` | | |
 | 10 | 18/12/2026, 16:09 | creation de la classe Tarification avec les 3 methodes : pourcentageSaison, prixNuit et dureeMinimale | `a170067` | | |
 | 11 | 18/12/2026, 16:17 | integrer le controle le controle minimale dans validerDemande de ReservationService | `1315c0e` | | |
-
+| 12 | 18/12/2026, 16:35 | ajouter une methode qui calcule le prix Nuits dans Tarification | `bf47c34` | | |
 
 ## Relectures croisées
 

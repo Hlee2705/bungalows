@@ -22,7 +22,8 @@ class ReservationService extends Model
     }
 
     /**
-     * Vérifie les règles R1 à R4 et R7 d'une demande.
+     * Vérifie les règles R1 à R4, R7 et R2,
+     * puis calcule le prix des nuits.
      */
     public function validerDemande(
         array $demande,
@@ -47,19 +48,26 @@ class ReservationService extends Model
             ];
         }
 
-        // 2. Vérifier que le bungalow existe et récupérer sa capacité.
+        // 2. Récupérer la capacité et le prix de base du bungalow.
         $requete = self::db()->prepare(
-            'SELECT capacite FROM bungalow WHERE id = :id'
+            'SELECT capacite, prix_base FROM bungalow WHERE id = :id'
         );
 
         $requete->execute([
             ':id' => $demande['id_bungalow']
         ]);
 
-        $capacite = $requete->fetchColumn();
+        $bungalow = $requete->fetch();
 
-        if ($capacite === false) {
+        if ($bungalow === false) {
             $erreurs[] = "Le bungalow sélectionné n'existe pas.";
+
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ];
         }
 
         // 3. Vérifier la présence d'au moins un adulte (R4).
@@ -71,16 +79,14 @@ class ReservationService extends Model
         );
 
         // 4. Vérifier la capacité du bungalow (R3).
-        if ($capacite !== false) {
-            $erreurs = array_merge(
-                $erreurs,
-                $this->validation->validerCapacite(
-                    $demande['adultes'],
-                    $demande['enfants'],
-                    (int) $capacite
-                )
-            );
-        }
+        $erreurs = array_merge(
+            $erreurs,
+            $this->validation->validerCapacite(
+                $demande['adultes'],
+                $demande['enfants'],
+                (int) $bungalow['capacite']
+            )
+        );
 
         // 5. Vérifier la durée maximale de 30 nuits (R4).
         $erreurs = array_merge(
@@ -91,7 +97,6 @@ class ReservationService extends Model
             )
         );
 
-        // Arrêter si une validation précédente échoue.
         if (!empty($erreurs)) {
             return [
                 'erreurs' => $erreurs,
@@ -114,10 +119,7 @@ class ReservationService extends Model
 
         if ($nombreNuits < $dureeMinimale) {
             $erreurs[] = "La durée minimale pour ce séjour est de {$dureeMinimale} nuits.";
-        }
 
-        // Arrêter si la durée minimale n'est pas respectée.
-        if (!empty($erreurs)) {
             return [
                 'erreurs' => $erreurs,
                 'lignes' => [],
@@ -136,13 +138,29 @@ class ReservationService extends Model
 
         if (!$disponible) {
             $erreurs[] = "Le bungalow n'est pas disponible pendant cette période.";
+
+            return [
+                'erreurs' => $erreurs,
+                'lignes' => [],
+                'detail' => [],
+                'reservable' => false
+            ];
         }
 
+        // 8. Calculer le prix de chaque nuit (R5 et R6).
+        $devis = $this->tarification->calculerPrixNuits(
+            (int) $bungalow['prix_base'],
+            $demande['arrivee'],
+            $demande['depart']
+        );
+
         return [
-            'erreurs' => $erreurs,
+            'erreurs' => [],
             'lignes' => [],
-            'detail' => [],
-            'reservable' => empty($erreurs)
+            'detail' => $devis['detail'],
+            'nuits' => $devis['nuits'],
+            'sous_total' => $devis['sous_total'],
+            'reservable' => true
         ];
     }
 
