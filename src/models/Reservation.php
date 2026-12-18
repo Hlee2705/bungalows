@@ -36,11 +36,11 @@ class Reservation extends Model
     public static function findAllApresArrivee(string $arrivee): array
     {
         $sql = "
-        SELECT *
-        FROM reservation
-        WHERE depart > ?
-        AND statut = 'CONFIRMEE'
-    ";
+            SELECT *
+            FROM reservation
+            WHERE depart > ?
+              AND statut = 'CONFIRMEE'
+        ";
 
         $requete = self::db()->prepare($sql);
         $requete->execute([$arrivee]);
@@ -48,31 +48,61 @@ class Reservation extends Model
         return ReservationDto::fromArrayList($requete->fetchAll());
     }
 
+    /**
+     * Compte les réservations et les fermetures qui chevauchent une période.
+     *
+     * Une réservation peut être ignorée grâce à son identifiant.
+     */
     public static function compterConflits(
         int $idBungalow,
         string $arrivee,
         string $depart,
         ?int $idReservationIgnorer = null
     ): int {
-        $sql = "
-            SELECT COUNT(*)
+
+        // Première recherche : les réservations confirmées.
+        $sqlReservations = "
+            SELECT id
             FROM reservation
-            WHERE id_bungalow = ?
+            WHERE id_bungalow = :idBungalow
               AND statut = 'CONFIRMEE'
-              AND arrivee < ?
-              AND depart > ?
+              AND arrivee < :depart
+              AND depart > :arrivee
         ";
 
         $parametres = [
-            $idBungalow,
-            $depart,
-            $arrivee
+            ':idBungalow' => $idBungalow,
+            ':depart' => $depart,
+            ':arrivee' => $arrivee,
+            ':idBungalowFermeture' => $idBungalow,
+            ':departFermeture' => $depart,
+            ':arriveeFermeture' => $arrivee
         ];
 
+        // Ignorer une réservation précise si un identifiant est fourni.
         if ($idReservationIgnorer !== null) {
-            $sql .= " AND id <> ?";
-            $parametres[] = $idReservationIgnorer;
+            $sqlReservations .= " AND id <> :idReservationIgnorer";
+            $parametres[':idReservationIgnorer'] = $idReservationIgnorer;
         }
+
+        // Deuxième recherche : les périodes de fermeture.
+        $sqlFermetures = "
+            SELECT id
+            FROM fermeture
+            WHERE id_bungalow = :idBungalowFermeture
+              AND debut < :departFermeture
+              AND fin > :arriveeFermeture
+        ";
+
+        // Une seule requête SQL pour compter les deux types de conflits.
+        $sql = "
+            SELECT COUNT(*)
+            FROM (
+                {$sqlReservations}
+                UNION ALL
+                {$sqlFermetures}
+            ) AS conflits
+        ";
 
         $requete = self::db()->prepare($sql);
         $requete->execute($parametres);
