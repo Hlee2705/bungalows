@@ -50,4 +50,23 @@ class ValidationDemande extends Model
 
         return $erreurs;
     }
+
+    // le nombre de place occupée ne doit pas depasser la capacite 
+    public function validerCapacite(
+        int $adultes,
+        int $enfants,
+        int $capacite
+    ): array {
+        $erreurs = [];
+
+        // Calcul du nombre de places occupées
+        $placesNecessaires = $adultes + intdiv($enfants + 1, 2);
+
+        // Vérification de la capacité
+        if ($placesNecessaires > $capacite) {
+            $erreurs[] = "Le nombre de personnes dépasse la capacité du bungalow ({$capacite} places).";
+        }
+
+        return $erreurs;
+    }
 }

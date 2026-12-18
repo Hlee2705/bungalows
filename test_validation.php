@@ -6,16 +6,18 @@ use Bungalows\Models\ValidationDemande;
 
 $validation = new ValidationDemande();
 
-$erreurs = $validation->validerDates(
-    '2027-02-30',
-    '2027-03-05',
-    '2027-01-01'
+echo "\n--- TEST R3 ---\n";
+
+$erreurs = $validation->validerCapacite(
+    adultes: 2,
+    enfants: 3,
+    capacite: 4
 );
 
 if (empty($erreurs)) {
-    echo "Demande valide.";
+    echo "Capacité respectée.\n";
 } else {
     foreach ($erreurs as $erreur) {
-        echo $erreur . PHP_EOL;
+        echo $erreur . "\n";
     }
 }
